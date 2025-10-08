@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Report - SuperAdmin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f1f3f6; font-family: 'Segoe UI', sans-serif; }
+        .container { max-width: 700px; margin-top: 50px; }
+        .card { padding: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background-color: #fff; }
+        .card h4 { margin-bottom: 20px; }
+        .field-label { font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a href="{% url 'superadmin-tasks' %}" class="btn btn-secondary mb-3">&larr; Back to Tasks</a>
+
+    <div class="card">
+        <h4>Task Report</h4>
+        <p><span class="field-label">Task ID:</span> {{ task.id }}</p>
+        <p><span class="field-label">Title:</span> {{ task.title }}</p>
+        <p><span class="field-label">Assigned To:</span> {{ task.assigned_to.username }}</p>
+        <p><span class="field-label">Status:</span> {{ task.status }}</p>
+        <p><span class="field-label">Due Date:</span> {{ task.due_date }}</p>
+        <p><span class="field-label">Completion Report:</span></p>
+        <div class="border p-3 mb-3">{{ task.completion_report }}</div>
+        <p><span class="field-label">Worked Hours:</span> {{ task.worked_hours }}</p>
+    </div>
+</div>
+</body>
+</html>
